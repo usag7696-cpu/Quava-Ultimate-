@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>𝑸𝒖𝒂𝒗𝒂 𝑨𝑰 • العبقري الفائق</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- خلفية كونية -->
+    <div class="cosmic-bg"></div>
+    <div class="stars" id="stars"></div>
+
+    <!-- أنيميشن الدخول -->
+    <div class="splash-screen" id="splash">
+        <div class="splash-content">
+            <div class="splash-logo">
+                <i class="fas fa-brain"></i>
+            </div>
+            <div class="splash-title">𝑸𝒖𝒂𝒗𝒂 𝑨𝑰</div>
+            <div class="splash-subtitle">العبقري الفائق</div>
+            <div class="splash-developer">
+                <i class="fas fa-code"></i> Developed by Mido_Uncle
+            </div>
+        </div>
+    </div>
+
+    <!-- شاشة تسجيل الدخول -->
+    <div class="login-screen" id="loginScreen">
+        <div class="login-card">
+            <div class="login-logo">
+                <i class="fas fa-robot"></i>
+            </div>
+            <h2 class="login-title">مرحباً بالعبقري</h2>
+            
+            <input type="text" class="login-input" id="loginName" placeholder="اسمك" value="العبقري">
+            
+            <button class="login-btn" onclick="login()" id="loginBtn">
+                <i class="fas fa-sign-in-alt"></i> دخول
+            </button>
+        </div>
+    </div>
+
+    <!-- التطبيق الرئيسي -->
+    <div class="app" id="app" style="display: none;">
+        <!-- الشريط الجانبي -->
+        <div class="sidebar" id="sidebar">
+            <div class="logo-3d">
+                <div class="logo-cube">
+                    <div class="cube-face front"><i class="fas fa-robot"></i></div>
+                    <div class="cube-face back"><i class="fas fa-brain"></i></div>
+                    <div class="cube-face right"><i class="fas fa-microchip"></i></div>
+                    <div class="cube-face left"><i class="fas fa-crown"></i></div>
+                    <div class="cube-face top"><i class="fas fa-star"></i></div>
+                    <div class="cube-face bottom"><i class="fas fa-gem"></i></div>
+                </div>
+                <div class="logo-text">Quava AI</div>
+            </div>
+
+            <!-- مؤشر OpenAI -->
+            <div class="openai-status">
+                <span class="openai-dot"></span>
+                <span class="openai-text">OpenAI GPT-4o متصل</span>
+                <span class="openai-badge">AI</span>
+            </div>
+
+            <!-- إحصائيات -->
+            <div class="ai-stats" id="aiStats">
+                <div class="stat-item">🧠 ذكاء: OpenAI</div>
+                <div class="stat-item">⚡ سرعة: فائقة</div>
+                <div class="stat-item">📚 معرفة: كل شيء</div>
+            </div>
+
+            <!-- ملف المستخدم -->
+            <div class="user-profile">
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-details">
+                        <div class="user-name" id="userName">
+                            العبقري
+                            <span class="verified-badge" id="verifiedBadge" style="display: none;">
+                                <i class="fas fa-check-circle"></i> VIP
+                            </span>
+                        </div>
+                        <div class="user-plan" id="userPlan">اشتراك: مجاني ⭐</div>
+                    </div>
+                </div>
+
+                <!-- قائمة الاشتراكات -->
+                <div class="subscription-list" id="subscriptionList">
+                    <div class="subscription-item free" onclick="setPlan('free')">
+                        <i class="fas fa-star"></i> مجاني
+                    </div>
+                    <div class="subscription-item monthly" onclick="setPlan('monthly')">
+                        <i class="fas fa-crown"></i> شهري
+                    </div>
+                    <div class="subscription-item yearly" onclick="setPlan('yearly')">
+                        <i class="fas fa-crown"></i> سنوي
+                    </div>
+                    <div class="subscription-item vip" onclick="setPlan('vip')">
+                        <i class="fas fa-gem"></i> VIP
+                    </div>
+                </div>
+
+                <!-- قوائم الميزات -->
+                <button class="tool-btn" onclick="openHomework()">
+                    <i class="fas fa-graduation-cap"></i> حل واجب
+                </button>
+                <button class="tool-btn" onclick="openMediaEditor()">
+                    <i class="fas fa-edit"></i> تعديل صور وفيديو
+                </button>
+                <button class="tool-btn" onclick="startVoice()">
+                    <i class="fas fa-microphone"></i> بحث صوتي
+                </button>
+                <button class="tool-btn" onclick="ddosAttack()">
+                    <i class="fas fa-shield-halved"></i> هجوم
+                </button>
+                <button class="tool-btn" onclick="openContact()">
+                    <i class="fas fa-headset"></i> تواصل مع Mido_Uncle
+                </button>
+            </div>
+        </div>
+
+        <!-- المحتوى الرئيسي -->
+        <div class="main">
+            <div class="chat-area" id="chatArea">
+                <!-- رسالة الترحيب -->
+                <div class="message bot">
+                    <div class="avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-content">
+                        <div class="message-header">
+                            <span class="name">Quava AI</span>
+                        </div>
+                        <div class="message-text">
+                            <p>السلام عليكم! 🧠 أنا Quava AI العبقري</p>
+                            <p>✨ مدعوم بـ OpenAI GPT-4o - اسألني أي سؤال!</p>
+                            <p>⚡ أكواد الاشتراك: Mido1 (شهري) - Mido30 (سنوي) - Mohamed (VIP)</p>
+                            <p>📸 أقدر أصور وأحل واجب</p>
+                            <p>🎨 أقعدل الصور والفيديو</p>
+                            <p>🎤 أقدر أسمعك و أرد عليك</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- منطقة الإدخال -->
+            <div class="input-footer">
+                <div class="input-tools">
+                    <button class="tool-btn" onclick="openCamera()">
+                        <i class="fas fa-camera"></i>
+                    </button>
+                    <button class="tool-btn" onclick="openMediaEditor()">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="tool-btn" onclick="startVoice()">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                </div>
+
+                <div class="input-wrapper">
+                    <textarea id="userInput" placeholder="اكتب أي سؤال..." rows="1"></textarea>
+                    <button class="send-btn" id="sendBtn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+
+                <!-- مؤشر الكتابة -->
+                <div class="typing-indicator" id="typingIndicator">
+                    <div class="typing-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <span class="typing-text">Quava AI بيفكر...</span>
+                </div>
+
+                <!-- مؤشر الصوت -->
+                <div class="voice-indicator" id="voiceIndicator">
+                    <div class="voice-wave">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <span class="voice-text" id="voiceText">أنا بسمعك...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال حل الواجب -->
+    <div class="modal" id="homeworkModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2><i class="fas fa-graduation-cap"></i> حل الواجب</h2>
+                <button class="close-modal" onclick="closeHomework()">&times;</button>
+            </div>
+            <textarea class="homework-input" id="homeworkInput" placeholder="اكتب الواجب هنا..." rows="5"></textarea>
+            <button class="login-btn" onclick="solveHomework()">حل</button>
+            <div class="homework-result" id="homeworkResult"></div>
+        </div>
+    </div>
+
+    <!-- مودال تعديل الصور -->
+    <div class="modal" id="mediaModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2><i class="fas fa-edit"></i> تعديل الصور والفيديو</h2>
+                <button class="close-modal" onclick="closeMediaEditor()">&times;</button>
+            </div>
+            <input type="file" id="mediaFile" accept="image/*,video/*" class="homework-input" onchange="previewMedia()">
+            
+            <div class="media-grid">
+                <button class="tool-btn" onclick="applyFilter('grayscale')">أبيض وأسود</button>
+                <button class="tool-btn" onclick="applyFilter('brightness')">سطوع</button>
+                <button class="tool-btn" onclick="applyFilter('contrast')">تباين</button>
+                <button class="tool-btn" onclick="applyFilter('blur')">ضبابية</button>
+                <button class="tool-btn" onclick="applyFilter('sepia')">سيبيا</button>
+                <button class="tool-btn" onclick="applyFilter('invert')">عكس</button>
+                <button class="tool-btn" onclick="applyFilter('rotate')">تدوير</button>
+                <button class="tool-btn" onclick="applyFilter('flip')">قلب</button>
+            </div>
+            
+            <div class="media-preview">
+                <img id="previewImage" src="" alt="Preview">
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال التواصل -->
+    <div class="modal" id="contactModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2><i class="fas fa-headset"></i> تواصل مع المطور</h2>
+                <button class="close-modal" onclick="closeContact()">&times;</button>
+            </div>
+            <div class="contact-info">
+                <i class="fab fa-whatsapp"></i> +20 123 456 789<br>
+                <i class="fab fa-telegram"></i> @Mido_Uncle<br>
+                <i class="fab fa-facebook"></i> Mido Uncle<br>
+                <i class="fas fa-envelope"></i> mido@quava.ai
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال الكاميرا -->
+    <div class="camera-modal" id="cameraModal">
+        <div class="camera-container">
+            <div class="modal-header">
+                <h2><i class="fas fa-camera"></i> تصوير الواجب</h2>
+                <button class="close-modal" onclick="closeCamera()">&times;</button>
+            </div>
+            <video id="camera" autoplay playsinline></video>
+            <canvas id="canvas" style="display: none;"></canvas>
+            <button class="capture-btn" onclick="captureHomework()">
+                <i class="fas fa-camera"></i> تصوير وحل
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
